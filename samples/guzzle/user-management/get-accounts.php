@@ -24,6 +24,8 @@ try {
     * Guzzle ile aynı isteği yapıyoruz:
     */
     $response = $client->request('GET', 'https://api.plexorin.com/get-accounts', [
+        // Hata yanıtlarındaki "message" alanını da okuyabilmek için
+        'http_errors' => false,
         'headers' => [
             'Authorization' => 'Bearer ' . $apiKey
         ]
@@ -48,7 +50,7 @@ try {
     * }
     */
 
-    // Hatalar da HTTP 200 ile döner; sonucu "code" alanından kontrol edin.
+    // Hatalarda HTTP durum kodu da "code" ile aynıdır: $response->getStatusCode()
     echo $body;
 
 } catch (GuzzleException $e) {

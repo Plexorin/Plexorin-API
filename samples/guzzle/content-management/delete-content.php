@@ -24,6 +24,8 @@ $client = new Client();
 try {
     // delete-content endpoint’ine DELETE isteği gönder
     $response = $client->request('DELETE', 'https://api.plexorin.com/delete-content', [
+        // Hata yanıtlarındaki "message" alanını da okuyabilmek için
+        'http_errors' => false,
         'headers' => [
             'Authorization' => 'Bearer ' . $apiKey,
             'Content-Type'  => 'application/json'
@@ -42,7 +44,7 @@ try {
     *    "message": "Content successfully deleted."
     * }
     */
-    // Hatalar da HTTP 200 ile döner; sonucu "code" alanından kontrol edin.
+    // Hatalarda HTTP durum kodu da "code" ile aynıdır: $response->getStatusCode()
     echo $body;
 
 } catch (GuzzleException $e) {
