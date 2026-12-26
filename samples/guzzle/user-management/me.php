@@ -8,7 +8,7 @@ require __DIR__ . '/vendor/autoload.php';
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 
-// İlgili döküman linki: https://documenter.getpostman.com/view/41276314/2sAYQanXhy#50b40dd2-c907-45d9-9e81-383198f92e75
+// Doküman: https://api.plexorin.com/docs
 
 // API anahtarınızı buraya yerleştirin
 $apiKey = 'API_ANAHTARINIZI_BURAYA_YAZIN';
@@ -39,8 +39,8 @@ try {
     *    "data": {
     *        "id": 1,
     *        "domain": null,
-    *        "api_key": '',
-    *        "usage": {
+    *        "api_key": "plx_live_a1b2c3d4…",
+    *        "usages": {
     *            "total_publish": 0,
     *            "daily_usage": 0
     *        },
@@ -54,6 +54,7 @@ try {
     * }
     */
 
+    // Hatalar da HTTP 200 ile döner; sonucu "code" alanından kontrol edin.
     echo $body;
 
 } catch (GuzzleException $e) {

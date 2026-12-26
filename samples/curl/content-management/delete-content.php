@@ -1,13 +1,13 @@
 <?php
 
-// İlgili döküman linki: https://documenter.getpostman.com/view/41276314/2sAYQanXhy#fc332a1a-fed6-47cf-9091-cf6fc040f9c3
+// Doküman: https://api.plexorin.com/docs
 
 // API anahtarınızı buraya yerleştirin
 $apiKey = 'API_ANAHTARINIZI_BURAYA_YAZIN';
 
 // Gönderilecek JSON verisi
 $data = [
-    "content_id"       => 12345,
+    "content_id"       => 12345, // create-content yanıtındaki content_id. Yalnızca henüz yayınlanmamış gönderi silinebilir.
 ];
 
 // cURL oturumunu başlat
@@ -17,7 +17,7 @@ $curl = curl_init();
 curl_setopt_array($curl, [
     CURLOPT_URL            => 'https://api.plexorin.com/delete-content',
     CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_POST           => true, // POST isteğini belirtir
+    CURLOPT_CUSTOMREQUEST  => 'DELETE',
     CURLOPT_HTTPHEADER     => [
         'Authorization: Bearer ' . $apiKey,
         'Content-Type: application/json'
@@ -41,8 +41,6 @@ if (curl_errno($curl)) {
     *    "message": "Content successfully deleted."
     * }
     */
+    // Hatalar da HTTP 200 ile döner; sonucu "code" alanından kontrol edin.
     echo $response;
 }
-
-// cURL oturumunu kapat
-curl_close($curl);

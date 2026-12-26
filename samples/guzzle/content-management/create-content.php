@@ -5,7 +5,7 @@
 // aşağıdaki gibi "vendor/autoload.php" yi dahil edebilirsiniz.
 require __DIR__ . '/vendor/autoload.php';
 
-// İlgili döküman linki: https://documenter.getpostman.com/view/41276314/2sAYQanXhy#d20ea5bf-6bd0-4831-8a50-f1bbfd16534f
+// Doküman: https://api.plexorin.com/docs
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
@@ -15,14 +15,18 @@ $apiKey = 'API_ANAHTARINIZI_BURAYA_YAZIN';
 
 // Gönderilecek JSON verisi
 $data = [
-    "accounts"         => ['account_id_1', 'account_id_2'],
+    "accounts"         => [512], // get-accounts yanıtındaki id değerleri ya da tüm hesaplar için ["ALL"]
     "title"            => "İçerik Başlığı",
     "description"      => "İçerik açıklama yazısı",
-    "content_type"     => "post", // Enum: post/reels/stories/video
-    "content_url"      => "Public erişimi olan hostingte video/fotoğraf linki",
-    "cover_image_url"  => "Public erişimi olan hostingte kapak fotoğrafı linki",
-    "link"             => "https://plexorin.com/tr/",
-    "publish_date"     => "2025-01-01 00:00:00"
+    "content_type"     => "post", // post/reels/stories/video/carousel/feed/document
+    // Herkese açık adres, en fazla 100 MB. Dosya uzantısıyla bitmelidir: jpg, jpeg, png, webp, mp4, mov, m4v
+    "content_url"      => "https://example.com/gorsel.jpg",
+    // Carousel için content_url yerine 2-10 adres. Fotoğraf ve video karıştırılamaz:
+    // "content_urls"  => ["https://example.com/1.jpg", "https://example.com/2.jpg"],
+    // İsteğe bağlı kapak görseli:
+    // "cover_image_url" => "https://example.com/kapak.jpg",
+    // UTC saati. Göndermezseniz ya da "NOW" yazarsanız gönderi hemen yayınlanır.
+    "publish_date"     => "2027-01-15 10:00:00"
 ];
 
 // Guzzle Client örneği oluştur
@@ -48,19 +52,19 @@ try {
     *    "code": 200,
     *    "message": "Content successfully created.",
     *    "data": {
-    *        "accounts": ['account_id_1', 'account_id_2'],
+    *        "accounts": ["512"],
     *        "title": "İçerik Başlığı",
     *        "description": "İçerik açıklama yazısı",
-    *        "content_type": "İçerik türü", // Enum: post/reels/stories/video
-    *        "content_url": "Public erişimi olan hostingte video/fotoğraf linki",
-    *        "cover_image_url": "Public erişimi olan hostingte kapak fotoğrafı linki",
-    *        "link": "https://plexorin.com/tr/",
-    *        "publish_date": "2025-01-01 00:00:00", // içerik paylaşım tarihi
+    *        "content_type": "post",
+    *        "content_url": "https://example.com/gorsel.jpg",
+    *        "cover_image_url": "",
+    *        "link": "",
+    *        "publish_date": "2027-01-15 10:00:00",
     *        "created_contents_data": [
     *            {
     *                "content_id": 12345,
-    *                "account_id": 1,
-    *                "platform": "Hesap Platformu",
+    *                "account_id": "512",
+    *                "platform": "Instagram",
     *                "content_url": null
     *            }
     *        ]
@@ -74,6 +78,7 @@ try {
     *     "message": "Invalid parameters"
     * }
     */
+    // Hatalar da HTTP 200 ile döner; sonucu "code" alanından kontrol edin.
     echo $body;
 
 } catch (GuzzleException $e) {

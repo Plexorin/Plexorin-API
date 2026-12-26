@@ -5,7 +5,7 @@
 // aşağıdaki gibi "vendor/autoload.php" yi dahil edebilirsiniz.
 require __DIR__ . '/vendor/autoload.php';
 
-// İlgili döküman linki: https://documenter.getpostman.com/view/41276314/2sAYQanXhy#fc332a1a-fed6-47cf-9091-cf6fc040f9c3
+// Doküman: https://api.plexorin.com/docs
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
@@ -15,15 +15,15 @@ $apiKey = 'API_ANAHTARINIZI_BURAYA_YAZIN';
 
 // Gönderilecek JSON verisi
 $data = [
-    "content_id" => 12345,
+    "content_id" => 12345, // create-content yanıtındaki content_id. Yalnızca henüz yayınlanmamış gönderi silinebilir.
 ];
 
 // Guzzle Client örneği oluştur
 $client = new Client();
 
 try {
-    // create-content endpoint’ine POST isteği gönder
-    $response = $client->request('POST', 'https://api.plexorin.com/delete-content', [
+    // delete-content endpoint’ine DELETE isteği gönder
+    $response = $client->request('DELETE', 'https://api.plexorin.com/delete-content', [
         'headers' => [
             'Authorization' => 'Bearer ' . $apiKey,
             'Content-Type'  => 'application/json'
@@ -42,6 +42,7 @@ try {
     *    "message": "Content successfully deleted."
     * }
     */
+    // Hatalar da HTTP 200 ile döner; sonucu "code" alanından kontrol edin.
     echo $body;
 
 } catch (GuzzleException $e) {
