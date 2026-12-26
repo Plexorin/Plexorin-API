@@ -51,6 +51,6 @@ if (curl_errno($curl)) {
     *    }
     * }
     */
-    // Hatalar da HTTP 200 ile döner; sonucu "code" alanından kontrol edin.
+    // Hatalarda HTTP durum kodu da "code" ile aynıdır: curl_getinfo($curl, CURLINFO_RESPONSE_CODE)
     echo $response;
 }

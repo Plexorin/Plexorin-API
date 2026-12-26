@@ -50,8 +50,10 @@ Başarılı yanıtta `code` 200'dür. Hatalarda `code` ve `message` alanlarını
 {"code": 422, "message": "..."}
 ```
 
-- `/me`, `/get-accounts`, `/create-content` ve `/delete-content` hatada da HTTP 200 döner; sonucu `code` alanından kontrol edin. Diğer adreslerde HTTP durum kodu `code` ile aynıdır.
+- HTTP durum kodu her adreste `code` ile aynıdır. Kullandığınız kütüphane 4xx ve 5xx yanıtlarda hata fırlatıyorsa (Guzzle gibi) `message` alanını o hatadan okuyun ya da örneklerdeki gibi `'http_errors' => false` kullanın.
+- `400` ve `422`: bir parametre eksik, yanlış ya da bilinmiyor.
 - `401`: anahtar eksik ya da yanlış.
-- `403`: anahtarın izni yok ya da kayıt size ait değil.
-- `422`: bir parametre yanlış ya da bilinmiyor.
-- `504`: istek yine de işlenmiş olabilir. Mesajı ya da gönderiyi tekrar göndermeden önce kontrol edin.
+- `403`: anahtarın izni yok, kayıt size ait değil ya da yayın tarihi geçmişte.
+- `409`: `message` alanını okuyun, kararınız gerekiyor.
+- `429`: planınızın limiti doldu.
+- `5xx`: istek yine de işlenmiş olabilir. Mesajı ya da gönderiyi tekrar göndermeden önce kontrol edin.
